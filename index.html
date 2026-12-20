@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111c35">
+<title>ORGANIZA | Neon Edition</title>
+<style>
+:root{--navy:#102b50;--blue:#2458a6;--bg:#f4f7fc;--ink:#172b46;--muted:#718198;--line:#e3eaf3;--white:#fff;--green:#16866f;--amber:#b88a32;--red:#bd5260;--purple:#7564b8;--gold:#c5a45b;--gold-soft:#f8f3e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 88% 0%,#e8effa 0,transparent 34%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--navy);color:white;padding:23px 15px;display:flex;flex-direction:column;gap:25px;height:100vh;position:sticky;top:0}.brand{display:flex;gap:11px;align-items:center;padding:0 9px}.logo{height:42px;width:42px;border-radius:14px;background:linear-gradient(135deg,#d7c18b,#b28c43);display:grid;place-items:center;font-weight:900;font-size:20px}.brand b{font-size:17px}.brand small{display:block;color:#9ba9c4;font-size:10px}.label{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#7786a2;font-weight:800;padding:0 11px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#b9c4d8;text-align:left;padding:11px;border-radius:11px;font-size:13px}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#244d7e,#1b3d68);color:white;box-shadow:inset 3px 0 0 var(--gold)}.nav button span{display:inline-block;width:27px;font-size:16px}.side-note{margin-top:auto;background:#1c2b4b;padding:14px;border:1px solid #2b3c60;border-radius:14px}.side-note b{font-size:12px}.side-note p{font-size:10px;color:#aab7ce;line-height:1.5;margin-bottom:0}
+main{min-width:0}.top{height:70px;background:#ffffffdf;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:4}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.topright{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:11px}.avatar{height:35px;width:35px;border-radius:50%;background:#e9edff;color:#4e65d1;display:grid;place-items:center;font-weight:800}
+.content{max-width:1450px;margin:auto;padding:29px 30px 55px}.page{display:none}.page.active{display:block}.head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:23px}.eyebrow{color:#a17b32;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}h1{font-size:28px;letter-spacing:-.8px;margin:0 0 6px}.sub{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:9px 13px;font-size:11px;font-weight:750}.btn:hover{box-shadow:0 5px 15px #17284712}.btn.primary{background:linear-gradient(135deg,#2b65b2,#1d4e8d);border-color:#1d4e8d;color:white;box-shadow:0 5px 14px #1d4e8d20}.btn.danger{color:var(--red)}.btn.sm{padding:6px 8px;font-size:10px}
+.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,1fr);margin-bottom:16px}.card{background:#ffffff;border:1px solid #e7eaf3;border-radius:19px;padding:18px;box-shadow:0 12px 34px #1c31500d;min-width:0;transition:transform .18s,box-shadow .18s}.card:hover{box-shadow:0 16px 38px #1c315014}.stat{display:flex;justify-content:space-between}.stat label{font-size:11px;color:var(--muted)}.stat strong{font-size:28px;display:block;margin-top:8px}.stat small{font-size:10px;color:var(--muted)}.ico{height:38px;width:38px;border-radius:12px;background:#edf3fb;display:grid;place-items:center;font-size:17px}.two{grid-template-columns:1.4fr .8fr;align-items:start}.stack{display:grid;gap:15px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.cardhead h2{font-size:14px;margin:0}.cardhead p{font-size:10px;color:var(--muted);margin:4px 0 0}.row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.datebox{min-width:40px;text-align:center;background:#f0f3ff;color:#5268d1;border-radius:10px;padding:5px}.datebox b{font-size:15px;display:block}.datebox small{font-size:9px;text-transform:uppercase}.rowtext{flex:1;min-width:0}.rowtext b{font-size:11px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rowtext small{font-size:10px;color:var(--muted);display:block;margin-top:4px}.tag{display:inline-block;border-radius:30px;padding:5px 8px;font-size:9px;font-weight:800;background:#edf3fb;color:#28578f}.tag.green{background:#e8f6f1;color:#17846c}.tag.orange{background:#fff4e6;color:#ac741f}.tag.red{background:#fff0f1;color:#bd4d59}
+.quick{grid-template-columns:1fr 1fr}.quick button{text-align:left;background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:12px}.quick button:hover{border-color:#aebcff}.quick i{font-style:normal;font-size:18px}.quick b{display:block;font-size:11px;margin-top:7px}.quick small{font-size:9px;color:var(--muted)}.progress{height:7px;background:#edf0f5;border-radius:9px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:var(--blue)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.search{flex:1;min-width:170px}.search input,input,select,textarea{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:white;color:var(--ink);font-size:11px}.search input{width:100%}input:focus,select:focus,textarea:focus{outline:0;border-color:#9aabf5;box-shadow:0 0 0 3px #4e6de61a}
+.tablewrap{overflow:auto}.table{border-collapse:collapse;width:100%;min-width:600px}.table th{text-align:left;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;padding:10px;border-bottom:1px solid var(--line)}.table td{font-size:11px;padding:12px 10px;border-bottom:1px solid var(--line)}.table tr:last-child td{border:0}
+.calendar-layout{grid-template-columns:1.45fr .75fr}.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.calhead h2{font-size:15px;margin:0}.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.weekday{text-align:center;color:var(--muted);font-size:9px;padding:8px 0}.day{min-height:67px;border:1px solid transparent;background:#fafbfe;border-radius:9px;text-align:left;padding:6px}.day:hover{border-color:#aabaff}.day.today{border-color:var(--blue);background:#f0f3ff}.day.selected{background:#e6ebff;border-color:#879cf4}.day.muted{opacity:.35}.day b{font-size:10px}.dots{display:flex;gap:3px;margin-top:7px}.dot{width:5px;height:5px;border-radius:50%;background:var(--blue)}.dot.ev{background:var(--green)}.dot.ta{background:var(--amber)}.agenda{display:grid;gap:8px}.agenda-item{background:#f8f9fc;border-left:3px solid var(--blue);padding:9px;border-radius:0 9px 9px 0}.agenda-item.ev{border-color:var(--green)}.agenda-item.ta{border-color:var(--amber)}.agenda-item b{font-size:11px;display:block}.agenda-item small{font-size:10px;color:var(--muted)}
+.board{grid-template-columns:repeat(3,1fr)}.column{background:#eceff5;border-radius:14px;padding:11px;min-height:170px}.coltitle{font-size:11px;font-weight:800;margin:3px 2px 10px;display:flex;justify-content:space-between}.task{background:white;border:1px solid var(--line);border-radius:11px;padding:11px;margin-bottom:8px}.task b{font-size:11px;display:block}.task small{font-size:9px;color:var(--muted);display:block;margin:6px 0}.task-actions{display:flex;gap:5px;flex-wrap:wrap}
+.cards3{grid-template-columns:repeat(3,1fr)}.itemcard{background:linear-gradient(160deg,#fff,#fbfcff);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 24px #1c315009}.itemcard h3{font-size:12px;margin:0 0 7px}.itemcard p{font-size:10px;color:var(--muted);line-height:1.5;white-space:pre-wrap}.itemfoot{border-top:1px solid var(--line);padding-top:9px;display:flex;justify-content:space-between;align-items:center;font-size:9px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);font-size:11px;padding:27px 10px}.empty b{display:block;color:var(--ink);font-size:12px;margin-bottom:5px}
+.settings{grid-template-columns:1fr 1fr}.field{display:grid;gap:5px;margin-bottom:10px}.field label{font-size:10px;font-weight:800;color:#68748a}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:85px;resize:vertical}.settingrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:11px}.settingrow small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.modalbg{display:none;position:fixed;inset:0;background:#0b153b88;z-index:10;align-items:center;justify-content:center;padding:15px}.modalbg.show{display:flex}.modal{width:min(510px,100%);max-height:90vh;overflow:auto;background:white;border-radius:17px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modalhead h2{font-size:16px;margin:0}.close{border:0;background:#f0f2f7;border-radius:8px;width:29px;height:29px;font-size:18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field.full{grid-column:1/-1}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.toast{position:fixed;right:18px;bottom:18px;background:#17233d;color:white;border-radius:10px;padding:11px 15px;font-size:11px;opacity:0;transform:translateY(8px);transition:.2s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:none}.mobilemenu{display:none;border:0;background:transparent;font-size:20px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.two,.calendar-layout{grid-template-columns:1fr}.cards3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.app{display:block}aside{position:fixed;z-index:8;left:-270px;width:250px;transition:.2s}aside.open{left:0;box-shadow:10px 0 35px #101c3860}.top{height:60px;padding:0 14px}.mobilemenu{display:block}.content{padding:21px 13px 40px}.head h1{font-size:23px}.head .btn{font-size:10px;padding:8px}.head{align-items:flex-start}.cards3,.settings{grid-template-columns:1fr}.board{grid-template-columns:1fr}.day{min-height:52px;padding:4px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.topright #today{display:none}}
+
+.rich-tools{display:flex;gap:6px;flex-wrap:wrap;padding:7px;background:#f5f7fc;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+.rich-tools button{border:1px solid #e1e6f1;background:#fff;border-radius:7px;min-width:32px;padding:6px 9px;font-size:12px;font-weight:800;color:#33415d}
+.rich-tools button:hover{border-color:#9aabf5;background:#f0f3ff}
+.rich-editor{min-height:155px;border:1px solid var(--line);border-radius:0 0 10px 10px;padding:12px;background:#fff;font-size:12px;line-height:1.65;outline:none;overflow-wrap:anywhere}
+.rich-editor:focus{border-color:#9aabf5;box-shadow:0 0 0 3px #4e6de61a}
+.rich-editor:empty:before{content:attr(data-placeholder);color:#a0a9b9}
+.rich-editor img,.note-images img{max-width:100%;max-height:230px;object-fit:contain;border-radius:10px;margin:7px 7px 0 0}
+.note-body{font-size:11px;color:#596780;line-height:1.65;overflow-wrap:anywhere;white-space:normal}
+.note-body p{margin:5px 0}.note-body ul,.note-body ol{padding-left:20px}
+.note-images{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.note-images img{width:auto;max-width:100%;height:auto;max-height:180px;border:1px solid var(--line)}
+.image-hint{font-size:9px;color:var(--muted);line-height:1.5}
+@media(max-width:700px){.rich-editor{min-height:130px}.rich-tools button{min-width:30px}}
+
+
+/* Acabado profesional azul, blanco y acentos oro */
+:focus-visible{outline:3px solid #c5a45b;outline-offset:2px}
+.nav button{transition:background .18s,color .18s,transform .18s}
+.nav button:active,.btn:active{transform:translateY(1px)}
+.top{box-shadow:0 3px 16px #142b4710}
+h1{color:#142b45}
+.cardhead h2{color:#183653}
+.head .eyebrow:before{content:"";display:inline-block;width:18px;height:2px;background:var(--gold);vertical-align:middle;margin-right:7px}
+.modal{box-shadow:0 24px 80px #091a3340;border:1px solid #e7edf5}
+.modalhead h2{color:#193b62}
+.btn{transition:all .16s ease}
+.btn.primary:hover{filter:brightness(1.06);box-shadow:0 7px 18px #1d4e8d30}
+.day.today{box-shadow:inset 0 0 0 1px var(--gold)}
+.itemcard h3{color:#1b3b60}
+.side-note{border-top:2px solid var(--gold)}
+
+/* ===== ORGANIZA 3.0 · NEON NIGHT EDITION ===== */
+:root{
+ --navy:#070d20;--blue:#2563eb;--bg:#080f22;--ink:#edf5ff;--muted:#91a8ca;
+ --line:rgba(105,157,255,.22);--white:#101b35;--gold:#f6c85f;
+ --gold-soft:rgba(246,200,95,.12);--green:#45e0bd;--amber:#ffbd59;--red:#ff668b;--purple:#a78bfa;
+}
+html{scroll-behavior:smooth}
+body{
+ color:var(--ink);
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(36,99,235,.24),transparent 30%),
+  radial-gradient(ellipse at 88% 18%,rgba(0,220,255,.12),transparent 28%),
+  radial-gradient(ellipse at 60% 95%,rgba(139,92,246,.13),transparent 35%),
+  linear-gradient(135deg,#070b19 0%,#0a1530 52%,#080e20 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;
+ background-image:linear-gradient(rgba(88,145,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(88,145,255,.18) 1px,transparent 1px);
+ background-size:42px 42px;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+.app{background:transparent}
+aside{
+ background:linear-gradient(180deg,rgba(7,14,34,.97),rgba(10,24,54,.96));
+ border-right:1px solid rgba(76,148,255,.25);
+ box-shadow:12px 0 45px rgba(0,0,0,.28),inset -1px 0 0 rgba(0,224,255,.06);
+}
+.logo{
+ color:#fff;background:linear-gradient(135deg,#00d9ff,#3868ff 55%,#a78bfa);
+ border:1px solid rgba(255,255,255,.55);
+ box-shadow:0 0 12px #00d9ff88,0 0 28px #3868ff66;
+ text-shadow:0 0 9px #fff;
+}
+.brand b{color:#f4f8ff;letter-spacing:1.5px;text-shadow:0 0 15px #4e9bff88}
+.brand small{color:#7e9ac5;letter-spacing:2px}
+.label{color:#5f85bd}
+.nav button{color:#a9bcdf;border:1px solid transparent;transition:.2s}
+.nav button:hover,.nav button.active{
+ background:linear-gradient(100deg,rgba(26,105,222,.28),rgba(0,217,255,.10));
+ color:#fff;border-color:rgba(0,210,255,.32);
+ box-shadow:inset 3px 0 0 #00d9ff,0 0 18px rgba(0,180,255,.12),inset 0 0 18px rgba(30,115,255,.08);
+ text-shadow:0 0 10px rgba(0,217,255,.45)
+}
+.side-note{background:linear-gradient(135deg,rgba(24,52,100,.72),rgba(14,29,61,.8));border:1px solid rgba(0,217,255,.22);box-shadow:0 0 22px rgba(0,160,255,.09)}
+.side-note b{color:#dff7ff}.side-note p{color:#8da9d2}
+.top{
+ background:rgba(7,15,35,.82);border-bottom:1px solid rgba(84,151,255,.22);
+ box-shadow:0 8px 30px rgba(0,0,0,.16)
+}
+.crumb{color:#91a8ca}.crumb b{color:#eaf4ff}
+.topright{color:#9bb3d9}
+.avatar{background:linear-gradient(135deg,#00d9ff,#4b68ff);color:white;box-shadow:0 0 18px #00bfff66;border:1px solid #b8f6ff}
+.content{position:relative}
+.eyebrow{color:#62e7ff;text-shadow:0 0 12px #00cfff66;letter-spacing:2.4px}
+h1{color:#f4f8ff;text-shadow:0 0 22px rgba(68,143,255,.22);letter-spacing:-1px}
+.sub{color:#91a8ca}
+.card,.itemcard{
+ color:var(--ink);background:linear-gradient(145deg,rgba(19,35,69,.94),rgba(12,24,50,.94));
+ border:1px solid rgba(103,158,255,.25);border-radius:19px;
+ box-shadow:0 15px 40px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045);
+ backdrop-filter:blur(12px);position:relative;overflow:hidden
+}
+.card:before,.itemcard:before{
+ content:"";position:absolute;left:14px;right:14px;top:0;height:1px;
+ background:linear-gradient(90deg,transparent,#00d9ff, #8b9dff,transparent);opacity:.7
+}
+.card:hover,.itemcard:hover{transform:translateY(-2px);border-color:rgba(0,217,255,.52);box-shadow:0 18px 44px rgba(0,0,0,.32),0 0 24px rgba(0,174,255,.10)}
+.stat label,.stat small,.cardhead p,.rowtext small,.table th,.task small,.itemcard p{color:#8fa8ce}
+.stat strong{color:#f4f8ff;text-shadow:0 0 16px rgba(0,217,255,.22)}
+.ico{background:linear-gradient(135deg,rgba(0,217,255,.18),rgba(81,105,255,.18));border:1px solid rgba(0,217,255,.28);color:#8cf1ff;box-shadow:inset 0 0 16px rgba(0,217,255,.08),0 0 15px rgba(0,217,255,.08)}
+.btn{background:rgba(21,39,75,.9);border-color:rgba(110,161,255,.28);color:#dceaff;transition:.2s}
+.btn:hover{border-color:#00d9ff;box-shadow:0 0 17px rgba(0,217,255,.18);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(110deg,#1768e8,#0bb9d7);border-color:#37dfff;color:#fff;box-shadow:0 0 18px rgba(0,180,255,.24),inset 0 1px 0 #ffffff55}
+.btn.danger{color:#ff91a8}
+.quick button,.agenda-item,.task,.column{
+ background:rgba(10,23,49,.82);border:1px solid rgba(102,155,255,.2);color:#e8f2ff
+}
+.quick button:hover{border-color:#00d9ff;box-shadow:0 0 18px rgba(0,217,255,.13)}
+.quick b,.cardhead h2,.rowtext b,.agenda-item b,.task b,.coltitle,.itemcard h3{color:#eaf5ff}
+.quick small,.agenda-item small{color:#8fa8ce}
+.row{border-color:rgba(108,157,255,.16)}
+.datebox{background:rgba(0,194,255,.12);color:#70eaff;border:1px solid rgba(0,217,255,.2)}
+.tag{background:rgba(0,183,255,.14);color:#82eaff;border:1px solid rgba(0,183,255,.18)}
+.tag.green{background:rgba(69,224,189,.12);color:#65edcf}.tag.orange{background:rgba(255,189,89,.12);color:#ffd18a}.tag.red{background:rgba(255,102,139,.12);color:#ff9bb3}
+.progress{background:rgba(120,155,210,.16)}.progress span{background:linear-gradient(90deg,#2875ff,#00e0e9);box-shadow:0 0 12px #00cfff}
+input,select,textarea,.search input{
+ background:rgba(7,17,39,.92);border-color:rgba(105,157,255,.28);color:#edf5ff
+}
+input::placeholder,textarea::placeholder{color:#718bb4}
+input:focus,select:focus,textarea:focus{border-color:#00d9ff;box-shadow:0 0 0 3px rgba(0,217,255,.13),0 0 15px rgba(0,217,255,.12)}
+.table th{border-color:rgba(105,157,255,.25)}.table td{color:#dbe9ff;border-color:rgba(105,157,255,.15)}
+.day{background:rgba(8,20,45,.72);color:#e8f2ff;border-color:rgba(105,157,255,.12)}
+.day:hover,.day.today{border-color:#00d9ff;box-shadow:0 0 12px rgba(0,217,255,.12)}
+.day.today{background:rgba(0,195,255,.12)}.day.selected{background:rgba(70,102,255,.25);border-color:#8298ff;box-shadow:0 0 14px rgba(100,120,255,.22)}
+.weekday{color:#87a1c9}
+.column{background:rgba(10,22,48,.74)}
+.task{background:linear-gradient(145deg,rgba(24,43,79,.96),rgba(15,30,60,.96))}
+.modal-bg{background:rgba(1,6,18,.78);backdrop-filter:blur(9px)}
+.modal{background:linear-gradient(145deg,#14284d,#0b1834);border:1px solid rgba(0,217,255,.35);box-shadow:0 25px 80px #0009,0 0 35px rgba(0,180,255,.12);color:#edf5ff}
+.modal h2,.modal label{color:#eef6ff}
+.rich-editor{background:#08152e;color:#eaf4ff;border-color:rgba(105,157,255,.3)}
+.image-hint{color:#91a8ca}
+.toast,.notification{background:#132b51;color:#effaff;border:1px solid rgba(0,217,255,.35);box-shadow:0 0 22px rgba(0,190,255,.16)}
+hr{border-color:rgba(105,157,255,.2)}
+:focus-visible{outline:2px solid #00d9ff!important;outline-offset:3px}
+@media(max-width:850px){
+ .app{grid-template-columns:1fr}
+ aside{height:auto;position:relative;padding:13px;gap:12px}
+ .nav{display:flex;overflow-x:auto;padding-bottom:4px}
+ .nav button{white-space:nowrap}
+ .side-note{display:none}
+ .top{padding:0 15px}
+ .content{padding:20px 14px 40px}
+}
+@media(max-width:560px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .two,.calendar-layout{grid-template-columns:1fr}
+ .board,.cards3{grid-template-columns:1fr}
+}
+
+
+/* ===== ORGANIZA 3.1 · WHITE + NEON POLISH ===== */
+:root{
+ --bg:#eef4ff;--ink:#132746;--muted:#607797;--line:#d7e5f6;
+}
+body{
+ color:#142847!important;
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(0,204,255,.13),transparent 27%),
+  radial-gradient(ellipse at 92% 12%,rgba(74,105,255,.11),transparent 30%),
+  linear-gradient(145deg,#f8fbff 0%,#edf4ff 48%,#f9fbff 100%)!important;
+}
+body:before{
+ opacity:.22;
+ background-image:linear-gradient(rgba(44,112,210,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(44,112,210,.12) 1px,transparent 1px);
+ background-size:36px 36px;
+ mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+aside{
+ background:linear-gradient(165deg,#102b55 0%,#143c70 56%,#0c2348 100%)!important;
+ border-right:1px solid rgba(0,180,255,.35);
+ box-shadow:10px 0 35px rgba(22,65,125,.14),inset -1px 0 0 rgba(255,255,255,.12);
+}
+.top{
+ background:rgba(255,255,255,.88)!important;
+ border-bottom:1px solid #dce9f8!important;
+ box-shadow:0 8px 28px rgba(37,86,150,.08)!important;
+ backdrop-filter:blur(16px);
+}
+.crumb,.topright{color:#627b9e!important}.crumb b{color:#16345d!important}
+h1{color:#122d53!important;text-shadow:0 2px 12px rgba(30,100,190,.09)!important}
+.sub{color:#647d9f!important}
+.eyebrow{color:#087ebc!important;text-shadow:0 0 12px rgba(0,190,255,.22)!important}
+.card,.itemcard{
+ color:#183353!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,250,255,.98))!important;
+ border:1px solid #d8e8fa!important;
+ box-shadow:0 12px 32px rgba(31,77,135,.09),inset 0 1px 0 #fff!important;
+}
+.card:before,.itemcard:before{
+ left:18px;right:18px;height:2px;
+ background:linear-gradient(90deg,transparent,#23c9ed,#6589ff,#d5b65e,transparent)!important;
+ opacity:.85;
+}
+.card:hover,.itemcard:hover{
+ border-color:#8bdcf4!important;
+ box-shadow:0 17px 38px rgba(31,77,135,.13),0 0 20px rgba(0,190,255,.12)!important;
+}
+.stat label,.stat small,.cardhead p,.rowtext small,.table th,.task small,.itemcard p{color:#6c82a0!important}
+.stat strong,.quick b,.cardhead h2,.rowtext b,.agenda-item b,.task b,.coltitle,.itemcard h3{color:#18375f!important}
+.ico{
+ background:linear-gradient(135deg,#e4faff,#e8edff)!important;
+ border:1px solid #b9e8fa!important;color:#087fae!important;
+ box-shadow:0 5px 16px rgba(0,160,220,.12),inset 0 1px 0 white!important;
+}
+.btn{
+ background:linear-gradient(145deg,#fff,#f2f7ff)!important;
+ border:1px solid #d0e1f5!important;color:#24466f!important;
+ box-shadow:0 3px 10px rgba(31,77,135,.05);
+}
+.btn:hover{background:#f0fbff!important;border-color:#55cbea!important;color:#075b91!important;box-shadow:0 0 18px rgba(0,190,255,.17)!important}
+.btn.primary{
+ background:linear-gradient(110deg,#1769df,#08a9d0)!important;
+ border:1px solid #35c9ed!important;color:white!important;
+ box-shadow:0 7px 18px rgba(16,132,210,.23),0 0 18px rgba(0,190,255,.13)!important;
+}
+.quick button,.agenda-item,.task,.column{
+ background:linear-gradient(145deg,#fff,#f5f9ff)!important;
+ border:1px solid #dce8f6!important;color:#19385e!important;
+ box-shadow:0 6px 18px rgba(31,77,135,.055);
+}
+.quick button:hover{background:#f0fbff!important;border-color:#68d4ed!important;box-shadow:0 0 18px rgba(0,190,255,.14)!important}
+.quick small,.agenda-item small{color:#7085a3!important}
+.row{border-color:#e3edf8!important}
+.datebox{background:#e5f8ff!important;color:#067eae!important;border:1px solid #bdeafa!important}
+.tag{background:#e5f8ff!important;color:#087ba8!important;border:1px solid #c9eff9!important}
+.tag.green{background:#e5fbf4!important;color:#087c62!important}
+.tag.orange{background:#fff5e5!important;color:#98600b!important}
+.tag.red{background:#fff0f3!important;color:#b43c5b!important}
+.progress{background:#e4edf8!important}.progress span{background:linear-gradient(90deg,#2875ff,#00c7df)!important;box-shadow:0 0 10px #54dfff}
+input,select,textarea,.search input,.rich-editor{
+ background:#fff!important;color:#173454!important;border:1px solid #d1e2f4!important;
+ box-shadow:inset 0 1px 2px rgba(23,60,110,.025);
+}
+input::placeholder,textarea::placeholder{color:#91a4bd!important}
+input:focus,select:focus,textarea:focus,.rich-editor:focus{
+ border-color:#39c5e8!important;box-shadow:0 0 0 3px rgba(0,190,230,.13),0 0 14px rgba(0,190,230,.10)!important;
+}
+.table th{color:#617b9c!important;border-color:#dce8f6!important}
+.table td{color:#29486c!important;border-color:#e6eef8!important}
+.day{background:#fff!important;color:#29476b!important;border-color:#e0eaf6!important}
+.day:hover,.day.today{border-color:#56c9e9!important;box-shadow:0 0 12px rgba(0,190,230,.13)!important}
+.day.today{background:#e9faff!important}.day.selected{background:#eaf0ff!important;border-color:#7895f5!important;box-shadow:0 0 14px rgba(100,120,255,.16)!important}
+.weekday{color:#7087a7!important}
+.column{background:rgba(255,255,255,.78)!important}
+.task{background:linear-gradient(145deg,#fff,#f4f8ff)!important}
+.modal-bg{background:rgba(9,25,52,.58)!important;backdrop-filter:blur(10px)}
+.modal{
+ background:linear-gradient(145deg,#fff,#f3f8ff)!important;
+ border:1px solid #b8e5f5!important;color:#18385f!important;
+ box-shadow:0 25px 80px rgba(8,34,72,.28),0 0 30px rgba(0,180,230,.12)!important;
+}
+.modal h2,.modal label{color:#18385f!important}
+.toast,.notification{background:#12345f!important;color:#fff!important;border:1px solid #45cce9!important;box-shadow:0 0 22px rgba(0,190,255,.18)!important}
+.side-note{background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(0,195,255,.08))!important;border:1px solid rgba(117,218,255,.28)!important}
+.side-note b{color:#f4fbff!important}.side-note p{color:#b7cce8!important}
+.avatar{background:linear-gradient(135deg,#13c7e8,#496fff)!important;box-shadow:0 0 16px rgba(0,190,255,.25)!important}
+.logo{box-shadow:0 0 14px rgba(0,217,255,.32),0 0 26px rgba(56,104,255,.22)!important}
+.nav button span{
+ display:inline-grid;place-items:center;width:25px;height:25px;margin-right:8px;
+ border-radius:8px;background:rgba(255,255,255,.09);font-size:16px;
+}
+.nav button.active span{background:linear-gradient(135deg,#00c9ed,#6484ff);color:white;box-shadow:0 0 12px rgba(0,217,255,.32)}
+.quick i{
+ display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
+ background:linear-gradient(135deg,#e1faff,#e9edff);border:1px solid #c3e9f8;
+ color:#087fae;font-style:normal;font-size:20px;
+}
+button.mobilemenu{background:#fff!important;color:#17436f!important;border:1px solid #d7e7f7!important}
+input[type=checkbox]{accent-color:#08a9d0;width:18px;height:18px}
+:focus-visible{outline:3px solid #16bde2!important;outline-offset:3px}
+@media(max-width:850px){
+ aside{background:linear-gradient(165deg,#102b55,#17477d)!important}
+ .nav button.active{background:linear-gradient(100deg,rgba(26,105,222,.42),rgba(0,217,255,.16))!important}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="sidebar">
+ <div class="brand"><div class="logo">O</div><div><b>organiza</b><small>Tu espacio personal</small></div></div>
+ <div><div class="label">Mi espacio</div><nav class="nav" id="nav">
+ <button class="active" data-page="inicio"><span>⌂</span>Inicio</button>
+ <button data-page="calendario"><span>▦</span>Calendario</button>
+ <button data-page="eventos"><span>✦</span>Eventos y citas</button>
+ <button data-page="tareas"><span>✓</span>Tareas</button>
+ <button data-page="asuntos"><span>▤</span>Asuntos y proyectos</button>
+ <button data-page="notas"><span>✎</span>Notas</button></nav></div>
+ <div><div class="label">Administración</div><nav class="nav"><button data-page="ajustes"><span>⚙</span>Configuración</button></nav></div>
+ <div class="side-note"><b>Todo en su lugar.</b><p>Un solo espacio para organizar compromisos, pendientes, proyectos e ideas.</p></div>
+</aside>
+<main>
+<header class="top"><div style="display:flex;align-items:center;gap:12px"><button class="mobilemenu" id="menu">☰</button><div class="crumb">Organiza / <b id="crumb">Inicio</b></div></div><div class="topright"><span id="today"></span><div class="avatar" id="avatar">P</div></div></header>
+<div class="content">
+<section class="page active" id="p-inicio">
+ <div class="head"><div><div class="eyebrow">Panel personal</div><h1 id="greeting">Buenos días 👋</h1><p class="sub">Tu resumen para tener el día bajo control.</p></div><button class="btn primary" onclick="openForm('task')">＋ Nueva tarea</button></div>
+ <div class="grid stats">
+ <div class="card stat"><div><label>Tareas pendientes</label><strong id="sTasks">0</strong><small>Por completar</small></div><div class="ico">✓</div></div>
+ <div class="card stat"><div><label>Eventos próximos</label><strong id="sEvents">0</strong><small>Próximos 7 días</small></div><div class="ico" style="background:#e8f7f2">✦</div></div>
+ <div class="card stat"><div><label>Asuntos activos</label><strong id="sCases">0</strong><small>En seguimiento</small></div><div class="ico" style="background:#fff4e6">▤</div></div>
+ <div class="card stat"><div><label>Notas guardadas</label><strong id="sNotes">0</strong><small>Ideas y apuntes</small></div><div class="ico" style="background:#f2edff">✎</div></div></div>
+ <div class="grid two"><div class="stack">
+ <div class="card"><div class="cardhead"><div><h2>Agenda próxima</h2><p>Próximos compromisos y pendientes</p></div><button class="btn sm" onclick="page('calendario')">Ver calendario →</button></div><div id="upcoming"></div></div>
+ <div class="card"><div class="cardhead"><div><h2>Prioridades</h2><p>Tareas que requieren atención</p></div><button class="btn sm" onclick="page('tareas')">Ver tareas →</button></div><div id="priorities"></div></div></div>
+ <div class="stack"><div class="card"><div class="cardhead"><div><h2>Accesos rápidos</h2><p>Crear un nuevo elemento</p></div></div><div class="grid quick">
+ <button onclick="openForm('event')"><i>✦</i><b>Nuevo evento</b><small>Cita, reunión, celebración</small></button>
+ <button onclick="openForm('task')"><i>✓</i><b>Nueva tarea</b><small>Un pendiente</small></button>
+ <button onclick="openForm('case')"><i>▤</i><b>Nuevo asunto</b><small>Proyecto o gestión</small></button>
+ <button onclick="openForm('note')"><i>✎</i><b>Nueva nota</b><small>Una idea importante</small></button></div></div>
+ <div class="card"><div class="cardhead"><div><h2>Progreso personal</h2><p>Tareas completadas</p></div></div><div style="display:flex;justify-content:space-between;align-items:end"><b style="font-size:24px" id="percent">0%</b><small style="color:var(--muted)" id="progressText">0 de 0</small></div><div class="progress"><span id="progressBar" style="width:0%"></span></div></div></div></div>
+</section>
+
+<section class="page" id="p-calendario"><div class="head"><div><div class="eyebrow">Planificación</div><h1>Calendario</h1><p class="sub">Consulta tus eventos, citas y tareas por fecha.</p></div><button class="btn primary" onclick="openForm('event')">＋ Añadir evento</button></div>
+ <div class="grid calendar-layout"><div class="card"><div class="calhead"><h2 id="month"></h2><div><button class="btn sm" onclick="shiftMonth(-1)">‹</button> <button class="btn sm" onclick="todayCal()">Hoy</button> <button class="btn sm" onclick="shiftMonth(1)">›</button></div></div><div class="calgrid" id="cal"></div></div><div class="card"><div class="cardhead"><div><h2 id="agendaDate">Agenda del día</h2><p>Actividades programadas</p></div></div><div class="agenda" id="agenda"></div></div></div>
+</section>
+
+<section class="page" id="p-eventos"><div class="head"><div><div class="eyebrow">Fechas importantes</div><h1>Eventos y citas</h1><p class="sub">Reuniones, compromisos, celebraciones, viajes, servicios y más.</p></div><button class="btn primary" onclick="openForm('event')">＋ Nuevo evento</button></div>
+ <div class="toolbar"><div class="search"><input id="eventSearch" placeholder="Buscar por nombre o lugar..." oninput="renderEvents()"></div><select id="eventFilter" onchange="renderEvents()"><option value="all">Todos</option><option value="future">Próximos</option><option value="past">Anteriores</option></select></div>
+ <div class="card tablewrap"><table class="table"><thead><tr><th>Evento</th><th>Fecha</th><th>Hora</th><th>Lugar</th><th>Categoría</th><th></th></tr></thead><tbody id="eventRows"></tbody></table><div class="empty" id="eventEmpty"><b>No hay eventos todavía</b>Agrega citas y fechas importantes para verlas aquí.</div></div>
+</section>
+
+<section class="page" id="p-tareas"><div class="head"><div><div class="eyebrow">Productividad</div><h1>Mis tareas</h1><p class="sub">Convierte tus pendientes en pasos concretos.</p></div><button class="btn primary" onclick="openForm('task')">＋ Nueva tarea</button></div>
+ <div class="toolbar"><div class="search"><input id="taskSearch" placeholder="Buscar tarea..." oninput="renderTasks()"></div><select id="taskFilter" onchange="renderTasks()"><option value="all">Todas</option><option value="pending">Por hacer</option><option value="doing">En proceso</option><option value="done">Completadas</option></select></div>
+ <div class="grid board"><div class="column"><div class="coltitle">Por hacer <span id="nPending">0</span></div><div id="cPending"></div></div><div class="column"><div class="coltitle">En proceso <span id="nDoing">0</span></div><div id="cDoing"></div></div><div class="column"><div class="coltitle">Completadas <span id="nDone">0</span></div><div id="cDone"></div></div></div>
+</section>
+
+<section class="page" id="p-asuntos"><div class="head"><div><div class="eyebrow">Seguimiento personal</div><h1>Asuntos y proyectos</h1><p class="sub">Organiza gestiones, proyectos, trámites y temas importantes de tu vida.</p></div><button class="btn primary" onclick="openForm('case')">＋ Nuevo asunto</button></div>
+ <div class="toolbar"><div class="search"><input id="caseSearch" placeholder="Buscar asunto..." oninput="renderCases()"></div><select id="caseFilter" onchange="renderCases()"><option value="all">Todos</option><option value="active">Activos</option><option value="paused">En pausa</option><option value="done">Finalizados</option></select></div><div class="grid cards3" id="caseCards"></div><div class="empty" id="caseEmpty"><b>No hay asuntos registrados</b>Crea un asunto para organizar sus detalles y avances.</div>
+</section>
+
+<section class="page" id="p-notas"><div class="head"><div><div class="eyebrow">Ideas y apuntes</div><h1>Mis notas</h1><p class="sub">Guarda información, ideas, listas y recordatorios.</p></div><button class="btn primary" onclick="openForm('note')">＋ Nueva nota</button></div>
+ <div class="toolbar"><div class="search"><input id="noteSearch" placeholder="Buscar en tus notas..." oninput="renderNotes()"></div></div><div class="grid cards3" id="noteCards"></div><div class="empty" id="noteEmpty"><b>Aún no hay notas</b>Escribe tu primera idea o recordatorio.</div>
+</section>
+
+<section class="page" id="p-ajustes"><div class="head"><div><div class="eyebrow">Preferencias</div><h1>Configuración</h1><p class="sub">Personaliza el espacio y administra tus datos.</p></div></div>
+ <div class="grid settings"><div class="card"><div class="cardhead"><h2>Perfil personal</h2></div><div class="field"><label>Nombre para mostrar</label><input id="profileName" placeholder="Jaime" autocomplete="name" spellcheck="true"></div><button class="btn primary" onclick="saveProfile()">Guardar nombre</button></div>
+ <div class="card"><div class="cardhead"><h2>Datos y copias de seguridad</h2></div><p class="sub">Los datos de esta versión se guardan en este navegador y dispositivo.</p><div class="settingrow"><div><b>Exportar copia</b><small>Descarga tus datos como archivo JSON.</small></div><button class="btn sm" onclick="exportData()">Exportar</button></div><div class="settingrow"><div><b>Importar copia</b><small>Restaura una copia anterior.</small></div><button class="btn sm" onclick="document.getElementById('import').click()">Importar</button><input id="import" type="file" accept=".json" hidden onchange="importData(event)"></div><div class="settingrow"><div><b>Borrar datos locales</b><small>Elimina los datos guardados en este navegador.</small></div><button class="btn sm danger" onclick="clearData()">Borrar</button></div></div>
+ <div class="card"><div class="cardhead"><h2>Acerca de Organiza</h2></div><p class="sub">Un espacio personal renovado para administrar calendario, eventos, tareas, asuntos, proyectos y notas enriquecidas con formato e imágenes. Interfaz adaptable a celular, tablet y computador.</p><p class="sub" style="margin-top:12px">Versión 3.1 · Espacio personal de organización</p></div>
+ <div class="card"><div class="cardhead"><h2>Privacidad y sincronización</h2></div><p class="sub">Esta primera versión no tiene cuentas ni sincronización en la nube. Los datos permanecen en el navegador de este dispositivo. Para compartirlos entre dispositivos se necesitará conectar una base de datos y configurar acceso seguro.</p></div></div>
+</section>
+</div></main></div>
+
+<div class="modalbg" id="modalBg" onclick="if(event.target===this)closeForm()"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Crear elemento</h2><button class="close" onclick="closeForm()">×</button></div><form id="form" onsubmit="saveForm(event)"><div class="formgrid" id="formFields"></div><div class="modalactions"><button type="button" class="btn" onclick="closeForm()">Cancelar</button><button class="btn primary" type="submit">Guardar</button></div></form></div></div><div class="toast" id="toast"></div>
+
+<script>
+const KEY='organiza_personal_v1',emptyData=()=>({profile:'Jaime',events:[],tasks:[],cases:[],notes:[]});
+let db=read(),kind=null,editId=null,monthDate=new Date(),picked=new Date();
+function read(){try{return Object.assign(emptyData(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return emptyData()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function daystr(d){d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function today(){return daystr(new Date())}
+function dObj(s){return new Date((s||today())+'T12:00:00')}
+function datefmt(s,opt={day:'numeric',month:'short',year:'numeric'}){return s?dObj(s).toLocaleDateString('es-CO',opt):'Sin fecha'}
+function notify(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function page(p){
+ const target=document.getElementById('p-'+p);
+ if(!target){notify('Esta sección no está disponible todavía');return}
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ target.classList.add('active');
+ document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+ const labels={inicio:'Inicio',calendario:'Calendario',eventos:'Eventos y citas',tareas:'Tareas',asuntos:'Asuntos y proyectos',notas:'Notas',ajustes:'Configuración'};
+ document.getElementById('crumb').textContent=labels[p]||'Mi espacio';
+ document.getElementById('sidebar').classList.remove('open');
+ if(p==='calendario')renderCalendar();
+ if(p==='ajustes'){const field=document.getElementById('profileName');if(field)field.value=db.profile||'Jaime'}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+document.getElementById('menu').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+function renderAll(){renderHome();renderCalendar();renderEvents();renderTasks();renderCases();renderNotes();document.getElementById('avatar').textContent=(db.profile||'P').trim()[0]?.toUpperCase()||'P'}
+function renderHome(){
+ let pend=db.tasks.filter(t=>t.status!=='done'),week=daystr(new Date(Date.now()+7*86400000)),soon=db.events.filter(e=>e.date>=today()&&e.date<=week).length,active=db.cases.filter(c=>c.status==='active').length,done=db.tasks.filter(t=>t.status==='done').length,total=db.tasks.length,pct=total?Math.round(done/total*100):0;
+ sTasks.textContent=pend.length;sEvents.textContent=soon;sCases.textContent=active;sNotes.textContent=db.notes.length;percent.textContent=pct+'%';progressText.textContent=done+' de '+total+' completadas';progressBar.style.width=pct+'%';
+ let h=new Date().getHours();greeting.textContent=(h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')+', '+(db.profile||'Papá')+' 👋';
+ let list=[...db.events.map(x=>({...x,type:'ev'})),...db.tasks.filter(x=>x.due&&x.status!=='done').map(x=>({...x,date:x.due,type:'ta'}))].filter(x=>x.date>=today()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))).slice(0,5);
+ upcoming.innerHTML=list.length?list.map(x=>`<div class="row"><div class="datebox"><b>${dObj(x.date).getDate()}</b><small>${dObj(x.date).toLocaleDateString('es-CO',{month:'short'})}</small></div><div class="rowtext"><b>${safe(x.title)}</b><small>${x.type==='ev'?'Evento':'Tarea'} · ${safe(x.time||'Sin hora')}${x.place?' · '+safe(x.place):''}</small></div><span class="tag ${x.type==='ev'?'green':'orange'}">${x.type==='ev'?'Evento':'Tarea'}</span></div>`).join(''):'<div class="empty"><b>Agenda despejada</b>Cuando agregues actividades aparecerán aquí.</div>';
+ let top=pend.sort((a,b)=>({high:0,medium:1,low:2}[a.priority]-({high:0,medium:1,low:2}[b.priority]))).slice(0,4);
+ priorities.innerHTML=top.length?top.map(t=>`<div class="row"><div class="rowtext"><b>${safe(t.title)}</b><small>${t.due?'Fecha límite: '+datefmt(t.due):'Sin fecha límite'}</small></div><span class="tag ${t.priority==='high'?'red':t.priority==='medium'?'orange':''}">${t.priority==='high'?'Alta':t.priority==='medium'?'Media':'Baja'}</span></div>`).join(''):'<div class="empty"><b>Todo al día</b>No tienes tareas pendientes.</div>';
+}
+function renderCalendar(){
+ let y=monthDate.getFullYear(),m=monthDate.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();month.textContent=monthDate.toLocaleDateString('es-CO',{month:'long',year:'numeric'});
+ let html=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(x=>`<div class="weekday">${x}</div>`).join('');
+ for(let i=0;i<42;i++){let v=i-offset+1,dt,muted=false;if(v<1){dt=new Date(y,m-1,prev+v);muted=true}else if(v>n){dt=new Date(y,m+1,v-n);muted=true}else dt=new Date(y,m,v);let k=daystr(dt),ev=db.events.some(x=>x.date===k),ta=db.tasks.some(x=>x.due===k&&x.status!=='done');html+=`<button class="day ${muted?'muted':''} ${k===today()?'today':''} ${k===daystr(picked)?'selected':''}" onclick="pickDay('${k}')"><b>${dt.getDate()}</b><div class="dots">${ev?'<i class="dot ev"></i>':''}${ta?'<i class="dot ta"></i>':''}</div></button>`}
+ cal.innerHTML=html;let k=daystr(picked),items=[...db.events.filter(x=>x.date===k).map(x=>({...x,type:'ev'})),...db.tasks.filter(x=>x.due===k&&x.status!=='done').map(x=>({...x,type:'ta',time:''}))].sort((a,b)=>(a.time||'').localeCompare(b.time||''));agendaDate.textContent=datefmt(k,{weekday:'long',day:'numeric',month:'long'});
+ agenda.innerHTML=items.length?items.map(x=>`<div class="agenda-item ${x.type}"><b>${safe(x.title)}</b><small>${x.time?safe(x.time)+' · ':''}${x.type==='ev'?'Evento':'Tarea'}${x.place?' · '+safe(x.place):''}</small></div>`).join(''):'<div class="empty"><b>Sin actividades</b>No hay nada programado para este día.</div>';
+}
+function shiftMonth(v){monthDate=new Date(monthDate.getFullYear(),monthDate.getMonth()+v,1);renderCalendar()}function todayCal(){monthDate=new Date();picked=new Date();renderCalendar()}function pickDay(s){picked=dObj(s);renderCalendar()}
+function renderEvents(){let q=(eventSearch.value||'').toLowerCase(),f=eventFilter.value,arr=db.events.filter(x=>(x.title+' '+(x.place||'')+' '+(x.category||'')).toLowerCase().includes(q)).filter(x=>f==='all'||(f==='future'?x.date>=today():x.date<today())).sort((a,b)=>a.date.localeCompare(b.date));eventRows.innerHTML=arr.map(x=>`<tr><td><b>${safe(x.title)}</b><div style="color:var(--muted);font-size:9px">${safe(x.description||'')}</div></td><td>${datefmt(x.date)}</td><td>${safe(x.time||'—')}</td><td>${safe(x.place||'—')}</td><td><span class="tag green">${safe(x.category||'General')}</span></td><td><button class="btn sm" onclick="edit('event','${x.id}')">Editar</button> <button class="btn sm danger" onclick="remove('events','${x.id}')">×</button></td></tr>`).join('');eventEmpty.style.display=arr.length?'none':'block'}
+function taskHTML(t){return `<div class="task"><b>${safe(t.title)}</b><small>${t.due?'📅 '+datefmt(t.due):'Sin fecha'} · Prioridad ${t.priority==='high'?'alta':t.priority==='medium'?'media':'baja'}</small><div class="task-actions"><button class="btn sm" onclick="cycle('${t.id}')">${t.status==='pending'?'Iniciar':t.status==='doing'?'Completar':'Reabrir'}</button><button class="btn sm" onclick="edit('task','${t.id}')">Editar</button><button class="btn sm danger" onclick="remove('tasks','${t.id}')">×</button></div></div>`}
+function renderTasks(){let q=(taskSearch.value||'').toLowerCase(),f=taskFilter.value,arr=db.tasks.filter(x=>x.title.toLowerCase().includes(q)).filter(x=>f==='all'||x.status===f),groups={pending:arr.filter(x=>x.status==='pending'),doing:arr.filter(x=>x.status==='doing'),done:arr.filter(x=>x.status==='done')};Object.entries(groups).forEach(([k,a])=>{let cap=k[0].toUpperCase()+k.slice(1);document.getElementById('c'+cap).innerHTML=a.map(taskHTML).join('')||'<div style="font-size:10px;color:var(--muted);padding:10px">Sin tareas</div>';document.getElementById('n'+cap).textContent=a.length})}
+function cycle(id){let t=db.tasks.find(x=>x.id===id);if(t){t.status=t.status==='pending'?'doing':t.status==='doing'?'done':'pending';save();notify('Tarea actualizada')}}
+function renderCases(){let q=(caseSearch.value||'').toLowerCase(),f=caseFilter.value,arr=db.cases.filter(x=>(x.title+' '+(x.description||'')).toLowerCase().includes(q)).filter(x=>f==='all'||x.status===f);caseCards.innerHTML=arr.map(x=>`<div class="itemcard"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${safe(x.title)}</h3><span class="tag ${x.status==='active'?'green':x.status==='paused'?'orange':''}">${x.status==='active'?'Activo':x.status==='paused'?'En pausa':'Finalizado'}</span></div><p>${safe(x.description||'Sin descripción')}</p><div class="itemfoot"><span>${x.date?'Desde '+datefmt(x.date):'Sin fecha'}</span><span><button class="btn sm" onclick="edit('case','${x.id}')">Editar</button> <button class="btn sm danger" onclick="remove('cases','${x.id}')">×</button></span></div></div>`).join('');caseEmpty.style.display=arr.length?'none':'block'}
+function cleanNoteHTML(value=''){
+ const template=document.createElement('template');template.innerHTML=String(value);
+ template.content.querySelectorAll('script,style,iframe,object,embed,form,link,meta').forEach(n=>n.remove());
+ template.content.querySelectorAll('*').forEach(el=>{
+  [...el.attributes].forEach(a=>{if(!['href','src','alt','title'].includes(a.name.toLowerCase()))el.removeAttribute(a.name)});
+  if(el.tagName==='A'){const href=el.getAttribute('href')||'';if(!/^https?:/i.test(href))el.removeAttribute('href');}
+  if(el.tagName==='IMG'){const src=el.getAttribute('src')||'';if(!/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(src))el.remove();}
+ });
+ return template.innerHTML;
+}
+function renderNotes(){
+ let q=(noteSearch.value||'').toLowerCase(),arr=db.notes.filter(x=>(x.title+' '+(x.body||'')).toLowerCase().includes(q));
+ noteCards.innerHTML=arr.map(x=>`<div class="itemcard"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${safe(x.title)}</h3><small style="color:var(--muted)">${datefmt(x.updated||x.date)}</small></div><div class="note-body">${cleanNoteHTML(x.body||'')}</div><div class="note-images">${(x.images||[]).map(im=>`<img src="${im}" alt="Imagen adjunta" loading="lazy">`).join('')}</div><div class="itemfoot"><span>Nota personal · ${(x.images||[]).length} imagen(es)</span><span><button class="btn sm" onclick="edit('note','${x.id}')">Editar</button> <button class="btn sm danger" onclick="remove('notes','${x.id}')">×</button></span></div></div>`).join('');
+ noteEmpty.style.display=arr.length?'none':'block';
+}
+const configs={
+ event:{title:'Nuevo evento',fields:[['title','Nombre del evento','text',1],['date','Fecha','date',1],['time','Hora','time'],['place','Lugar','text'],['category','Categoría','select',['Cita','Reunión','Personal','Familiar','Celebración','Viaje','Servicio','Otro']],['description','Detalles','textarea']]},
+ task:{title:'Nueva tarea',fields:[['title','Nombre de la tarea','text',1],['due','Fecha límite','date'],['priority','Prioridad','select',['Baja','Media','Alta']],['status','Estado','select',['Por hacer','En proceso','Completada']],['description','Detalles','textarea']]},
+ case:{title:'Nuevo asunto o proyecto',fields:[['title','Nombre del asunto','text',1],['date','Fecha de inicio','date'],['status','Estado','select',['Activo','En pausa','Finalizado']],['description','Descripción y seguimiento','textarea']]},
+ note:{title:'Nueva nota',fields:[['title','Título','text',1],['body','Contenido','richtext',1],['images','Añadir imágenes','file']]}
+};
+function openForm(k,item=null){
+ kind=k;editId=item?.id||null;let c=configs[k];modalTitle.textContent=item?'Editar elemento':c.title;
+ formFields.innerHTML=c.fields.map(([name,label,type,extra])=>{
+  let val=item?.[name]??'';
+  if(type==='select'){
+   let values=extra,actual=k==='task'&&name==='priority'?['low','medium','high']:k==='task'&&name==='status'?['pending','doing','done']:k==='case'?['active','paused','done']:values;
+   let labels=k==='task'&&name==='priority'?['Baja','Media','Alta']:k==='task'&&name==='status'?['Por hacer','En proceso','Completada']:k==='case'?['Activo','En pausa','Finalizado']:values;
+   return `<div class="field"><label>${label}</label><select name="${name}">${actual.map((v,i)=>`<option value="${v}" ${(val===v||(!val&&i===(k==='task'&&name==='priority'?1:0)))?'selected':''}>${labels[i]}</option>`).join('')}</select></div>`;
+  }
+  if(type==='textarea')return `<div class="field full"><label>${label}</label><textarea name="${name}" spellcheck="true" lang="es" autocorrect="on" autocapitalize="sentences" ${extra===1?'required':''}>${safe(val)}</textarea></div>`;
+  if(type==='richtext')return `<div class="field full"><label>${label}</label><div class="rich-tools"><button type="button" title="Negrilla" onclick="formatNote('bold')"><b>B</b></button><button type="button" title="Cursiva" onclick="formatNote('italic')"><i>I</i></button><button type="button" title="Subrayado" onclick="formatNote('underline')"><u>U</u></button><button type="button" title="Lista" onclick="formatNote('insertUnorderedList')">• Lista</button><button type="button" title="Deshacer" onclick="formatNote('undo')">↶</button></div><div id="noteEditor" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Escribe aquí tus ideas..." spellcheck="true" lang="es" autocorrect="on" autocapitalize="sentences">${val||''}</div><textarea name="body" id="noteBodyValue" hidden>${safe(val)}</textarea><div class="image-hint">Puedes usar negrilla, cursiva, subrayado y listas. La corrección ortográfica depende del teclado/navegador y debe estar activada.</div></div>`;
+  if(type==='file')return `<div class="field full"><label>${label}</label><input name="images" id="noteImageFiles" type="file" accept="image/*" multiple><div class="image-hint">JPG, PNG o WEBP. Recomendado: imágenes pequeñas (máximo 1 MB cada una). Se guardan en este navegador junto con la nota.</div><div id="existingNoteImages" class="note-images">${(item?.images||[]).map(im=>`<img src="${im}" alt="Imagen adjunta">`).join('')}</div></div>`;
+  return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${safe(val)}" ${extra===1?'required':''}></div>`;
+ }).join('');
+ if(k==='note'){
+  const editor=document.getElementById('noteEditor');
+  editor.addEventListener('input',()=>{document.getElementById('noteBodyValue').value=editor.innerHTML});
+  editor.addEventListener('blur',()=>{document.getElementById('noteBodyValue').value=editor.innerHTML});
+ }
+ modalBg.classList.add('show');
+}
+function formatNote(command){const editor=document.getElementById('noteEditor');if(!editor)return;editor.focus();document.execCommand(command,false,null);document.getElementById('noteBodyValue').value=editor.innerHTML;}
+
+function closeForm(){modalBg.classList.remove('show');form.reset();kind=null;editId=null}
+async function saveForm(e){
+ e.preventDefault();
+ let obj=Object.fromEntries(new FormData(form).entries()),key={event:'events',task:'tasks',case:'cases',note:'notes'}[kind];
+ if(kind==='task'){obj.priority=obj.priority||'medium';obj.status=obj.status||'pending'}
+ if(kind==='case')obj.status=obj.status||'active';
+ if(kind==='note'){
+  const editor=document.getElementById('noteEditor');obj.body=editor?editor.innerHTML:'';
+  const files=[...(document.getElementById('noteImageFiles')?.files||[])];
+  const existing=editId?db.notes.find(x=>x.id===editId):null;
+  obj.images=[...(existing?.images||[])];
+  for(const file of files){
+   if(!file.type.startsWith('image/'))continue;
+   if(file.size>1024*1024){notify('Una imagen supera 1 MB. Reduce su tamaño e inténtalo de nuevo.');return;}
+   const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+   obj.images.push(data);
+  }
+ }
+ const existing=editId?db[key].find(x=>x.id===editId):null;
+ if(existing)Object.assign(existing,obj,{updated:today()});
+ else db[key].push({id:id(),...obj,date:obj.date||today(),created:today(),updated:today()});
+ try{save();closeForm();notify(existing?'Cambios guardados':'Guardado correctamente')}
+ catch(err){notify('No hay espacio suficiente para guardar. Prueba con imágenes más pequeñas.')}
+}
+function edit(k,i){let key={event:'events',task:'tasks',case:'cases',note:'notes'}[k],x=db[key].find(v=>v.id===i);if(x)openForm(k,x)}
+function remove(key,i){if(!confirm('¿Seguro que deseas eliminar este elemento?'))return;db[key]=db[key].filter(x=>x.id!==i);save();notify('Elemento eliminado')}
+function saveProfile(){let v=document.getElementById('profileName').value.trim();if(!v)return notify('Escribe un nombre');db.profile=v;save();notify('Nombre actualizado')}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='organiza-copia-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);notify('Copia descargada')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.events)||!Array.isArray(x.tasks)||!Array.isArray(x.cases)||!Array.isArray(x.notes))throw Error();if(!confirm('La copia reemplazará los datos actuales. ¿Continuar?'))return;db=Object.assign(emptyData(),x);save();profileName.value=db.profile;notify('Copia restaurada')}catch(err){notify('Archivo de copia no válido')}e.target.value=''};r.readAsText(f)}
+function clearData(){if(!confirm('Se eliminarán los datos de este navegador. ¿Continuar?'))return;db=emptyData();save();profileName.value='';notify('Datos locales borrados')}
+profileName.value=db.profile||'Jaime';document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});today.textContent=new Date().toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'});renderAll();
+</script></body></html>
